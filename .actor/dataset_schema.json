@@ -53,7 +53,8 @@
                     "inputType",
                     "input"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "What was asked."
             },
             "checkedAt": {
                 "description": "When the official sources were queried (ISO 8601, UTC).",
@@ -226,7 +227,8 @@
                                     "extended",
                                     "open"
                                 ],
-                                "type": "object"
+                                "type": "object",
+                                "description": "Original and current comment deadlines and whether comments are open."
                             },
                             "finalRulePublished": {
                                 "anyOf": [
@@ -280,7 +282,8 @@
                                     "current",
                                     "delayed"
                                 ],
-                                "type": "object"
+                                "type": "object",
+                                "description": "Original and current effective date of the final rule."
                             },
                             "withdrawnOn": {
                                 "anyOf": [
@@ -387,6 +390,10 @@
                                 }
                             ],
                             "description": "Federal Register action text verbatim, e.g. Final rule."
+                        },
+                        "title": {
+                            "description": "Official document title.",
+                            "type": "string"
                         },
                         "documentNumber": {
                             "description": "Federal Register document number, e.g. 2024-00366.",
@@ -499,6 +506,17 @@
                                         "docketId": {
                                             "description": "Regulations.gov docket ID, e.g. EPA-HQ-OAR-2021-0317.",
                                             "type": "string"
+                                        },
+                                        "title": {
+                                            "anyOf": [
+                                                {
+                                                    "type": "string"
+                                                },
+                                                {
+                                                    "type": "null"
+                                                }
+                                            ],
+                                            "description": "Docket title from Regulations.gov."
                                         },
                                         "agency": {
                                             "anyOf": [
@@ -639,12 +657,17 @@
                     "matchedBy",
                     "ambiguities"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "How the rulemaking was identified and with what confidence."
             },
             "candidates": {
                 "description": "Up to 5 candidates when status is ambiguous; retry with one identifier.",
                 "items": {
                     "properties": {
+                        "title": {
+                            "description": "Title of a candidate rulemaking document.",
+                            "type": "string"
+                        },
                         "agency": {
                             "anyOf": [
                                 {
@@ -755,7 +778,8 @@
                         "required": [
                             "status"
                         ],
-                        "type": "object"
+                        "type": "object",
+                        "description": "Federal Register API status."
                     },
                     "regulationsGov": {
                         "properties": {
@@ -788,14 +812,16 @@
                         "required": [
                             "status"
                         ],
-                        "type": "object"
+                        "type": "object",
+                        "description": "Regulations.gov API v4 status."
                     }
                 },
                 "required": [
                     "federalRegister",
                     "regulationsGov"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Per-source status, so an outage is never read as no such rule."
             },
             "billing": {
                 "properties": {
@@ -824,7 +850,8 @@
                     "eventName",
                     "reason"
                 ],
-                "type": "object"
+                "type": "object",
+                "description": "Billing decision for this run."
             }
         },
         "required": [
