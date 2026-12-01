@@ -18,8 +18,9 @@ SCHEMA_PATH = ROOT / ".actor" / "dataset_schema.json"
 def _inline(node: Any, defs: dict[str, Any]) -> Any:
     if isinstance(node, dict):
         if "$ref" in node:
-            return _inline(defs[node["$ref"].rsplit("/", 1)[-1]], defs)
-        return {k: _inline(v, defs) for k, v in node.items() if k != "title"}
+            siblings = {k: v for k, v in node.items() if k != "$ref"}
+            return {**_inline(defs[node["$ref"].rsplit("/", 1)[-1]], defs), **_inline(siblings, defs)}
+        return {k: _inline(v, defs) for k, v in node.items() if not (k == "title" and isinstance(v, str))}
     if isinstance(node, list):
         return [_inline(v, defs) for v in node]
     return node

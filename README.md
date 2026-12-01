@@ -1,20 +1,30 @@
-# Federal Rule Lifecycle Resolver
+# Federal Rule Status & Comment Deadlines — Federal Register
 
-Resolve one U.S. federal rulemaking and get its **administrative lifecycle** as one structured record, built from the
-official **Federal Register API** and the **Regulations.gov API**.
+Give a RIN, docket ID, Federal Register document number or URL, or a rule title, and get one JSON record for the whole rulemaking:
 
-Give it a RIN, a Regulations.gov docket ID, a Federal Register document number or URL, or a rule name. It returns:
+- **Data returned:** current stage (proposed with comments open or closed, final but not yet effective, effective, withdrawn), original and current comment deadlines and whether they were extended, final-rule date, original and current effective date and any delay, and every linked Federal Register document with the reason it was linked.
+- **Official sources:** Federal Register API (federalregister.gov) and Regulations.gov API v4 (docket metadata).
+- **Freshness:** every run queries both APIs live. The Federal Register publishes each business day.
+- **History:** every Federal Register document linked to the rulemaking by RIN or docket. That runs from the advance notice or first proposal to the latest correction, delay or withdrawal, as far back as the Federal Register API's online records go.
 
-- the **current stage**: `pre_rule`, `proposed_comment_open`, `proposed_comment_closed`,
-  `final_rule_not_yet_effective`, `effective`, `withdrawn` or `unknown`, with a plain-language `stageBasis`;
-- **comment period**: original and current deadline, whether it was extended or reopened, and whether it is open today;
-- **final rule** publication date, **original and current effective date**, and whether the effective date was delayed;
-- every **related Federal Register document** (proposal, supplemental proposal, extensions, final rule, corrections,
-  delays, withdrawals) with its official URL and a `relationBasis` saying *why* it belongs to this rulemaking;
-- the RINs, docket IDs, agencies and CFR parts of the action, plus Regulations.gov docket metadata;
-- per-source status, so an outage is never reported as "no such rule".
+## Example output (RIN 2060-AV16, EPA oil and gas methane rule)
 
-It is a deterministic data utility: no AI model, no browser, no third-party data.
+| Field | Value |
+|---|---|
+| Current stage | effective |
+| Proposed rule published | 2021-11-15 |
+| Original comment deadline | 2022-01-14 |
+| Current comment deadline | 2023-02-13 (extended) |
+| Final rule published | 2024-03-08 |
+| Effective date | 2024-05-07 (not delayed) |
+| Docket | EPA-HQ-OAR-2021-0317 |
+| Match confidence | high (RIN) |
+
+## How to use it
+
+1. Enter one identifier: a **RIN** (`2060-AV16`), **docket ID**, **Federal Register document number**, URL, or a rule title in **Query**.
+2. Click **Start**. You get one record per run.
+3. If the result is `ambiguous`, rerun with one of the `candidates` identifiers.
 
 ## Scope: administrative record only
 
@@ -95,6 +105,10 @@ noted in `resolution.ambiguities`.
 Pay per event: **$0.05 per `rule-resolution`**, charged only for `resolved` results and high-confidence `partial`
 results, at most once per run. Ambiguous, not-found, conflicting and insufficient-data results are free apart from
 the platform's tiny actor-start event.
+
+## FAQ
+
+- **Does it track court stays or injunctions?** No. It covers the administrative record only (see Scope).
 
 ## Development
 
