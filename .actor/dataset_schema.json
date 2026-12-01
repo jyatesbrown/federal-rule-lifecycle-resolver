@@ -4,9 +4,11 @@
         "properties": {
             "schemaVersion": {
                 "default": "1.0",
+                "description": "Output schema version.",
                 "type": "string"
             },
             "status": {
+                "description": "resolved, partial, ambiguous (see candidates), not_found, conflicting_identifiers or insufficient_data.",
                 "enum": [
                     "resolved",
                     "partial",
@@ -20,6 +22,7 @@
             "query": {
                 "properties": {
                     "inputType": {
+                        "description": "Which input identified the rulemaking (highest-confidence identifier supplied).",
                         "enum": [
                             "federal_register_document_number",
                             "federal_register_url",
@@ -30,6 +33,7 @@
                         "type": "string"
                     },
                     "input": {
+                        "description": "The identifier or rule name as supplied.",
                         "type": "string"
                     },
                     "agency": {
@@ -41,7 +45,8 @@
                                 "type": "null"
                             }
                         ],
-                        "default": null
+                        "default": null,
+                        "description": "Agency filter supplied with a natural-language query, if any."
                     }
                 },
                 "required": [
@@ -51,10 +56,12 @@
                 "type": "object"
             },
             "checkedAt": {
+                "description": "When the official sources were queried (ISO 8601, UTC).",
                 "type": "string"
             },
             "scopeNote": {
                 "default": "Administrative rulemaking record only (Federal Register and Regulations.gov). Does not reflect court decisions, injunctions, stays, appropriations riders, enforcement policy or state law unless a Federal Register document itself announces the change. Not legal advice.",
+                "description": "What this administrative record does and does not reflect.",
                 "type": "string"
             },
             "action": {
@@ -66,9 +73,11 @@
                                 "type": "string"
                             },
                             "agencies": {
+                                "description": "Agencies responsible for the rulemaking.",
                                 "items": {
                                     "properties": {
                                         "name": {
+                                            "description": "Agency name as published by the Federal Register.",
                                             "type": "string"
                                         },
                                         "slug": {
@@ -80,7 +89,8 @@
                                                     "type": "null"
                                                 }
                                             ],
-                                            "default": null
+                                            "default": null,
+                                            "description": "federalregister.gov agency slug, e.g. environmental-protection-agency."
                                         }
                                     },
                                     "required": [
@@ -91,6 +101,7 @@
                                 "type": "array"
                             },
                             "rins": {
+                                "description": "Regulation Identifier Numbers (RINs) of the rulemaking, e.g. 2060-AV16.",
                                 "items": {
                                     "type": "string"
                                 },
@@ -124,7 +135,8 @@
                         "type": "null"
                     }
                 ],
-                "default": null
+                "default": null,
+                "description": "The rulemaking: title, agencies, RINs, dockets, CFR parts."
             },
             "lifecycle": {
                 "anyOf": [
@@ -158,7 +170,8 @@
                                     {
                                         "type": "null"
                                     }
-                                ]
+                                ],
+                                "description": "Publication date of the first proposed rule (YYYY-MM-DD)."
                             },
                             "commentPeriod": {
                                 "properties": {
@@ -223,7 +236,8 @@
                                     {
                                         "type": "null"
                                     }
-                                ]
+                                ],
+                                "description": "Publication date of the final rule (YYYY-MM-DD); null if none."
                             },
                             "effectiveDate": {
                                 "properties": {
@@ -257,7 +271,8 @@
                                             {
                                                 "type": "null"
                                             }
-                                        ]
+                                        ],
+                                        "description": "True when a delay document moved the effective date; null if no final rule."
                                     }
                                 },
                                 "required": [
@@ -276,7 +291,8 @@
                                         "type": "null"
                                     }
                                 ],
-                                "default": null
+                                "default": null,
+                                "description": "Publication date of the withdrawal document, if the action was withdrawn."
                             },
                             "latestOfficialActionDate": {
                                 "anyOf": [
@@ -286,7 +302,8 @@
                                     {
                                         "type": "null"
                                     }
-                                ]
+                                ],
+                                "description": "Publication date of the most recent related Federal Register document."
                             },
                             "latestOfficialAction": {
                                 "anyOf": [
@@ -316,17 +333,21 @@
                         "type": "null"
                     }
                 ],
-                "default": null
+                "default": null,
+                "description": "Current stage and reconstructed dates."
             },
             "relatedDocuments": {
+                "description": "Every Federal Register document linked to the rulemaking.",
                 "items": {
                     "properties": {
                         "source": {
                             "const": "Federal Register",
                             "default": "Federal Register",
+                            "description": "Official source of the document.",
                             "type": "string"
                         },
                         "normalizedType": {
+                            "description": "Document role in the rulemaking, e.g. proposed_rule, final_rule, correction, delay, withdrawal.",
                             "enum": [
                                 "advance_notice",
                                 "proposed_rule",
@@ -353,7 +374,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Federal Register document type verbatim, e.g. Rule, Proposed Rule."
                         },
                         "nativeAction": {
                             "anyOf": [
@@ -363,9 +385,11 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Federal Register action text verbatim, e.g. Final rule."
                         },
                         "documentNumber": {
+                            "description": "Federal Register document number, e.g. 2024-00366.",
                             "type": "string"
                         },
                         "publicationDate": {
@@ -376,7 +400,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Federal Register publication date (YYYY-MM-DD)."
                         },
                         "commentsCloseOn": {
                             "anyOf": [
@@ -387,7 +412,8 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "Comment deadline stated by this document (YYYY-MM-DD)."
                         },
                         "effectiveOn": {
                             "anyOf": [
@@ -398,15 +424,18 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "Effective date stated by this document (YYYY-MM-DD)."
                         },
                         "rins": {
+                            "description": "RINs listed on this document.",
                             "items": {
                                 "type": "string"
                             },
                             "type": "array"
                         },
                         "docketIds": {
+                            "description": "Docket IDs listed on this document.",
                             "items": {
                                 "type": "string"
                             },
@@ -420,7 +449,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Official federalregister.gov URL of the document."
                         },
                         "regulationsGovDocumentId": {
                             "anyOf": [
@@ -431,9 +461,11 @@
                                     "type": "null"
                                 }
                             ],
-                            "default": null
+                            "default": null,
+                            "description": "Matching Regulations.gov document ID, when known."
                         },
                         "relationBasis": {
+                            "description": "Evidence linking this document to the rulemaking (same RIN, same docket, correction link).",
                             "items": {
                                 "type": "string"
                             },
@@ -461,9 +493,11 @@
                     {
                         "properties": {
                             "dockets": {
+                                "description": "Regulations.gov docket metadata for the rulemaking.",
                                 "items": {
                                     "properties": {
                                         "docketId": {
+                                            "description": "Regulations.gov docket ID, e.g. EPA-HQ-OAR-2021-0317.",
                                             "type": "string"
                                         },
                                         "agency": {
@@ -474,7 +508,8 @@
                                                 {
                                                     "type": "null"
                                                 }
-                                            ]
+                                            ],
+                                            "description": "Agency acronym from Regulations.gov."
                                         },
                                         "rin": {
                                             "anyOf": [
@@ -484,7 +519,8 @@
                                                 {
                                                     "type": "null"
                                                 }
-                                            ]
+                                            ],
+                                            "description": "RIN recorded on the docket."
                                         },
                                         "docketType": {
                                             "anyOf": [
@@ -494,9 +530,11 @@
                                                 {
                                                     "type": "null"
                                                 }
-                                            ]
+                                            ],
+                                            "description": "Regulations.gov docket type, e.g. Rulemaking."
                                         },
                                         "sourceUrl": {
+                                            "description": "Official regulations.gov docket URL.",
                                             "type": "string"
                                         }
                                     },
@@ -546,7 +584,8 @@
                         "type": "null"
                     }
                 ],
-                "default": null
+                "default": null,
+                "description": "Regulations.gov docket metadata."
             },
             "resolution": {
                 "properties": {
@@ -567,18 +606,22 @@
                         "description": "high: exact document number, exact RIN, exact docket ID or several agreeing identifiers. medium: a single dominant natural-language match consistent in agency, title and identifiers. low is never returned as resolved; such queries return status 'ambiguous'."
                     },
                     "matchedBy": {
+                        "description": "Identifiers that matched, e.g. RIN, docket ID, document number.",
                         "items": {
                             "type": "string"
                         },
                         "type": "array"
                     },
                     "ambiguities": {
+                        "description": "Excluded documents and unresolved conflicts, with reasons.",
                         "items": {
                             "properties": {
                                 "kind": {
+                                    "description": "Type of ambiguity, e.g. a docket document carrying a different RIN.",
                                     "type": "string"
                                 },
                                 "detail": {
+                                    "description": "Plain-language explanation citing the documents involved.",
                                     "type": "string"
                                 }
                             },
@@ -599,6 +642,7 @@
                 "type": "object"
             },
             "candidates": {
+                "description": "Up to 5 candidates when status is ambiguous; retry with one identifier.",
                 "items": {
                     "properties": {
                         "agency": {
@@ -609,21 +653,25 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Agency of the candidate."
                         },
                         "rins": {
+                            "description": "RINs of the candidate; retry with one of these.",
                             "items": {
                                 "type": "string"
                             },
                             "type": "array"
                         },
                         "docketIds": {
+                            "description": "Docket IDs of the candidate.",
                             "items": {
                                 "type": "string"
                             },
                             "type": "array"
                         },
                         "federalRegisterDocumentNumber": {
+                            "description": "Document number to retry with for an exact match.",
                             "type": "string"
                         },
                         "publicationDate": {
@@ -634,7 +682,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Publication date (YYYY-MM-DD)."
                         },
                         "documentType": {
                             "anyOf": [
@@ -644,7 +693,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Federal Register document type."
                         },
                         "sourceUrl": {
                             "anyOf": [
@@ -654,7 +704,8 @@
                                 {
                                     "type": "null"
                                 }
-                            ]
+                            ],
+                            "description": "Official federalregister.gov URL."
                         }
                     },
                     "required": [
@@ -676,6 +727,7 @@
                     "federalRegister": {
                         "properties": {
                             "status": {
+                                "description": "Result of querying this official API. Anything but success means its data is missing, not empty.",
                                 "enum": [
                                     "success",
                                     "not_queried",
@@ -696,7 +748,8 @@
                                         "type": "null"
                                     }
                                 ],
-                                "default": null
+                                "default": null,
+                                "description": "Error detail when the source was not successful."
                             }
                         },
                         "required": [
@@ -707,6 +760,7 @@
                     "regulationsGov": {
                         "properties": {
                             "status": {
+                                "description": "Result of querying this official API. Anything but success means its data is missing, not empty.",
                                 "enum": [
                                     "success",
                                     "not_queried",
@@ -727,7 +781,8 @@
                                         "type": "null"
                                     }
                                 ],
-                                "default": null
+                                "default": null,
+                                "description": "Error detail when the source was not successful."
                             }
                         },
                         "required": [
@@ -745,6 +800,7 @@
             "billing": {
                 "properties": {
                     "billable": {
+                        "description": "Whether this run was charged.",
                         "type": "boolean"
                     },
                     "eventName": {
@@ -755,9 +811,11 @@
                             {
                                 "type": "null"
                             }
-                        ]
+                        ],
+                        "description": "Charged event name (rule-resolution) or null."
                     },
                     "reason": {
+                        "description": "Why the run was or was not charged.",
                         "type": "string"
                     }
                 },
